@@ -37,7 +37,7 @@ export default function Footer() {
     },
     { 
       icon: 'ri-mail-line', 
-      href: 'mailto:jemeraldorasolofonirina@gmail.com', 
+      href: 'mailto:jeanemeraldo@gmail.com', 
       label: 'Email',
       color: 'hover:bg-red-600'
     }

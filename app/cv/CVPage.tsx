@@ -28,10 +28,10 @@ export default function CVPage() {
       icon: "ri-baby-line"
     },
     {
-      title: "BoloIA - Intelligence Artificielle",
+      title: "ChatBotIA - Intelligence Artificielle",
       description: "Application mobile Flutter et web Django développée lors du hackathon DATA DAY organisé par l'université INSI du 11 au 12 juillet 2025. Système d'intelligence artificielle avec apprentissage automatique pour l'analyse prédictive et l'automatisation de processus.",
       technologies: ["Flutter", "Django", "Python", "Machine Learning", "TensorFlow", "API REST", "SQLite"],
-      github: "https://github.com/Jean-emeraldo/BoloIA.git",
+      github: "https://github.com/Jean-emeraldo/ChatBotIA.git",
       type: "IA & Machine Learning - Hackathon",
       status: "Terminé",
       icon: "ri-robot-line"
@@ -55,32 +55,24 @@ export default function CVPage() {
       icon: "ri-dashboard-line"
     },
     {
-      title: "API Management System",
-      description: "Système complet de gestion d'API avec authentification, monitoring et documentation automatique pour faciliter l'intégration et la maintenance des services web.",
-      technologies: [".NET MVC", "C#", "Entity Framework", "SQL Server", "Swagger", "JWT"],
-      github: "https://github.com/jean-emeraldo",
-      type: "Backend API",
+      title: "Backoffice Declaration",
+      description: "Backoffice pour la gestion des déclarations (interface d'administration, gestion utilisateurs et synchronisation). Démo: https://backoffice-declaration.vercel.app/",
+      technologies: ["TypeScript", "Firebase", "Tailwind CSS"],
+      github: "https://github.com/Jean-emeraldo/backoffice-declaration",
+      type: "Backoffice Web",
       status: "Terminé",
-      icon: "ri-server-line"
+      icon: "ri-dashboard-line"
     },
     {
-      title: "Chat Application",
-      description: "Application de messagerie instantanée multiplateforme avec chiffrement de bout en bout, partage de fichiers et notifications push en temps réel.",
-      technologies: ["Vue.js", "Socket.io", "Express.js", "MongoDB", "JWT", "WebRTC"],
-      github: "https://github.com/jean-emeraldo",
-      type: "Application Full-Stack",
-      status: "En développement",
-      icon: "ri-chat-3-line"
-    },
-    {
-      title: "Système de Gestion Stock",
-      description: "Application desktop de gestion d'inventaire avec codes-barres, alertes stock et rapports automatisés pour optimiser la gestion des stocks en entreprise.",
-      technologies: ["Python", "Tkinter", "MySQL", "ReportLab", "OpenCV", "PDF Generation"],
-      github: "https://github.com/jean-emeraldo",
-      type: "Application Desktop",
+      title: "GlobalWorks",
+      description: "Plateforme GlobalWorks — application web full-stack principalement en TypeScript. Site: https://global-works-ten.vercel.app/",
+      technologies: ["TypeScript", "Node.js", "Tailwind CSS"],
+      github: "https://github.com/Jean-emeraldo/GlobalWorks",
+      type: "Application Web",
       status: "Terminé",
-      icon: "ri-archive-line"
-    }
+      icon: "ri-global-line"
+    },
+    
   ];
 
   const handleDownload = async () => {
@@ -159,7 +151,7 @@ export default function CVPage() {
               </div>
               <div className="flex justify-center">
                 <img
-                  src="https://static.readdy.ai/image/b32bd561747bebb297de1ac5f1046416/cb3755074e2577f506e89ef3e6d638b6.jfif"
+                  src="/assets/a.jpeg"
                   alt="Jean Emeraldo"
                   className="w-32 h-32 rounded-full object-cover border-4 border-blue-400/30"
                 />

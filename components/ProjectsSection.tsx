@@ -29,13 +29,13 @@ const projects = [
   },
   {
     id: 3,
-    title: 'BoloIA - Intelligence Artificielle',
+    title: 'ChatBotIA - Intelligence Artificielle',
     description: 'Application mobile Flutter et web Django développée lors du hackathon DATA DAY organisé par l\'université INSI du 11 au 12 juillet 2025. Système d\'IA avancé avec apprentissage automatique pour l\'analyse prédictive et l\'automatisation.',
     technologies: ['Flutter', 'Django', 'Python', 'Machine Learning', 'TensorFlow', 'API REST'],
     icon: 'ri-robot-line',
     category: 'Full Stack',
     status: 'Terminé',
-    github: 'https://github.com/Jean-emeraldo/BoloIA.git',
+    github: 'https://github.com/Jean-emeraldo/ChatBotIA.git',
     gradient: 'from-purple-500 to-pink-500'
   }
 ];

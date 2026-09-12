@@ -268,7 +268,7 @@ export default function HeroSection() {
                 />
                 
                 <motion.img
-                  src="https://static.readdy.ai/image/b32bd561747bebb297de1ac5f1046416/cb3755074e2577f506e89ef3e6d638b6.jfif"
+                  src="/assets/a.jpeg"
                   alt="Jean Emeraldo RASOLOFONOIRAN"
                   className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 object-cover object-center rounded-full shadow-2xl border-4 border-blue-400/30 backdrop-blur-sm"
                   whileHover={{

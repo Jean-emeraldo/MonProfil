@@ -13,6 +13,7 @@ export default function ContactSection() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('');
+  const [verificationToken, setVerificationToken] = useState('');
 
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -25,15 +26,57 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
 
-    // Simulate form submission
-    setTimeout(() => {
+      const data = await res.json();
+      if (res.ok && data.verificationSent) {
+        setSubmitStatus('pending');
+      } else if (res.ok) {
+        setSubmitStatus('pending');
+      } else {
+        console.error('Contact error', data);
+        setSubmitStatus('error');
+      }
+    } catch (err) {
+      console.error('Submit failed', err);
+      setSubmitStatus('error');
+    } finally {
       setIsSubmitting(false);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      // keep pending state until verification or timeout
+    }
+  };
 
-      setTimeout(() => setSubmitStatus(''), 3000);
-    }, 2000);
+  const handleVerify = async (token?: string) => {
+    const payload = { token: token ?? verificationToken };
+    if (!payload.token) return setSubmitStatus('error');
+    setIsSubmitting(true);
+    try {
+      const res = await fetch('/api/contact/confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setSubmitStatus('success');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setVerificationToken('');
+      } else {
+        console.error('Verify error', data);
+        setSubmitStatus('error');
+      }
+    } catch (err) {
+      console.error('Verify failed', err);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+      setTimeout(() => setSubmitStatus(''), 5000);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -296,7 +339,7 @@ export default function ContactSection() {
                       onChange={handleChange}
                       required
                       className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-sm backdrop-blur-sm hover:border-slate-500"
-                      placeholder="Jean Emeraldo"
+                      placeholder="Entrez votre nom complet"
                     />
                   </motion.div>
 
@@ -315,7 +358,7 @@ export default function ContactSection() {
                       onChange={handleChange}
                       required
                       className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-sm backdrop-blur-sm hover:border-slate-500"
-                      placeholder="jemeraldorasolofonirina@gmail.com"
+                      placeholder="Entrez votre email"
                     />
                   </motion.div>
                 </div>
@@ -335,7 +378,7 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-sm backdrop-blur-sm hover:border-slate-500"
-                    placeholder="Projet de développement mobile"
+                    placeholder="Entrez le sujet de votre message"
                   />
                 </motion.div>
 
@@ -385,6 +428,51 @@ export default function ContactSection() {
                       <span className="text-green-400 font-bold text-lg">
                         Message envoyé avec succès !
                       </span>
+                    </div>
+                  </motion.div>
+                )}
+
+                {submitStatus === 'pending' && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="p-4 bg-yellow-500/10 border border-yellow-400/20 rounded-xl backdrop-blur-sm"
+                  >
+                    <div className="mb-3 text-yellow-300 font-semibold">Vérification requise</div>
+                    <div className="text-gray-300 mb-3">Un email de vérification a été envoyé à votre adresse. Cliquez sur le lien dans cet email pour confirmer l'envoi. Si vous préférez, vous pouvez coller ici le token reçu et valider manuellement.</div>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        placeholder="Entrez le token de vérification"
+                        value={verificationToken}
+                        onChange={(e) => setVerificationToken(e.target.value)}
+                        className="flex-1 px-3 py-2 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none"
+                      />
+                      <button
+                        onClick={() => handleVerify()}
+                        disabled={isSubmitting}
+                        className="px-4 py-2 bg-yellow-500 text-slate-900 font-bold rounded-xl"
+                      >
+                        Vérifier
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+
+                {submitStatus === 'error' && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -20, scale: 0.8 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    className="p-4 bg-red-500/10 border border-red-400/20 rounded-xl backdrop-blur-sm"
+                  >
+                    <div className="flex items-center space-x-3">
+                      <motion.i 
+                        className="ri-error-warning-line text-red-400 text-xl"
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                      />
+                      <span className="text-red-400 font-bold">Une erreur est survenue. Veuillez réessayer plus tard.</span>
                     </div>
                   </motion.div>
                 )}
