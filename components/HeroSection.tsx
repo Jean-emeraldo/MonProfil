@@ -142,7 +142,7 @@ export default function HeroSection() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 1, delay: 0.5 }}
               >
-                Développeur Mobile & Full Stack
+                Génie Logiciel
               </motion.h2>
 
               <motion.p 
@@ -151,8 +151,8 @@ export default function HeroSection() {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 1, delay: 0.8 }}
               >
-                Spécialisé en développement mobile Flutter et web full-stack. Expert en bases de données (SQLite, Firebase, PostgreSQL, MySQL, Firestore) 
-                et technologies modernes (React, Vue, Express, Python, .NET MVC, HTML5, Tailwind CSS, JavaScript).
+                Spécialisé en développement mobile  et web full-stack. Expert en bases de données  
+                et technologies modernes .
                 Passionné par la création d'applications innovantes et performantes.
               </motion.p>
 

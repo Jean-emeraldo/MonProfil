@@ -141,7 +141,7 @@ export default function CVPage() {
                   RASOLOFONIRINA Jean Emeraldo
                 </h1>
                 <h2 className="text-2xl text-blue-300 mb-4">
-                  Développeur Mobile & Full Stack
+                  Génie Logiciel
                 </h2>
                 <p className="text-gray-300 leading-relaxed">
                   Développeur passionné avec une expertise complète en développement mobile Flutter, 
