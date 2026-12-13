@@ -23,7 +23,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 overflow-hidden">
+    <div className="relative min-h-screen bg-gradient-to-br from-[#100b1b] via-violet-900 to-[#1b1430] overflow-hidden">
       {/* Enhanced animated background */}
       <div className="absolute inset-0">
         {[...Array(30)].map((_, i) => (
@@ -33,7 +33,7 @@ export default function HeroSection() {
             style={{
               width: Math.random() * 4 + 1 + 'px',
               height: Math.random() * 4 + 1 + 'px',
-              backgroundColor: i % 3 === 0 ? '#60a5fa' : i % 3 === 1 ? '#a855f7' : '#06b6d4',
+              backgroundColor: i % 3 === 0 ? '#a78bfa' : i % 3 === 1 ? '#a855f7' : '#c084fc',
             }}
             initial={{
               x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
@@ -57,7 +57,7 @@ export default function HeroSection() {
       <motion.div
         className="absolute inset-0 opacity-30"
         style={{
-          background: `radial-gradient(600px circle at ${mousePosition.x + 50}% ${mousePosition.y + 50}%, rgba(59, 130, 246, 0.15), transparent 40%)`
+          background: `radial-gradient(600px circle at ${mousePosition.x + 50}% ${mousePosition.y + 50}%, rgba(139, 92, 246, 0.15), transparent 40%)`
         }}
       />
 
@@ -100,7 +100,7 @@ export default function HeroSection() {
         }}
       >
         <img
-          src="https://readdy.ai/api/search-image?query=3D%20robot%20futuristic%20blue%20metallic%20android%20artificial%20intelligence%20cyberpunk%20style%20floating%20in%20space%20with%20glowing%20blue%20circuits%20and%20mechanical%20details%20modern%20technological%20design%20sci-fi%20atmosphere%20dark%20blue%20background&width=220&height=300&seq=robot3d002&orientation=portrait"
+          src="https://readdy.ai/api/search-image?query=3D%20robot%20futuristic%20violet%20metallic%20android%20artificial%20intelligence%20cyberpunk%20style%20floating%20in%20space%20with%20glowing%20violet%20circuits%20and%20mechanical%20details%20modern%20technological%20design%20sci-fi%20atmosphere%20dark%20violet%20background&width=220&height=300&seq=robot3d002&orientation=portrait"
           alt="Robot 3D"
           className="w-44 h-60 object-contain filter blur-sm"
         />
@@ -124,7 +124,7 @@ export default function HeroSection() {
                 <motion.h1 
                   className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight"
                   style={{
-                    background: "linear-gradient(135deg, #ffffff 0%, #60a5fa 100%)",
+                    background: "linear-gradient(135deg, #ffffff 0%, #a78bfa 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
@@ -132,12 +132,12 @@ export default function HeroSection() {
                 >
                   RASOLOFONIRINA
                   <br />
-                  <span className="text-blue-300 block mt-2">Jean Emeraldo</span>
+                  <span className="text-violet-300 block mt-2">Jean Emeraldo</span>
                 </motion.h1>
               </motion.div>
 
               <motion.h2 
-                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-blue-300 font-light"
+                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-violet-300 font-light"
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 1, delay: 0.5 }}
@@ -165,11 +165,11 @@ export default function HeroSection() {
                 {['Flutter', 'Vue.js', 'React', 'HTML5', 'Tailwind CSS', 'JavaScript', 'Firebase', 'Firestore', 'PostgreSQL', 'Python', '.NET MVC'].map((tech, index) => (
                   <motion.span
                     key={tech}
-                    className="px-2 sm:px-3 py-1 sm:py-2 bg-blue-600/20 border border-blue-400/30 rounded-full text-blue-200 font-medium text-xs sm:text-sm backdrop-blur-sm"
+                    className="px-2 sm:px-3 py-1 sm:py-2 bg-violet-600/20 border border-violet-400/30 rounded-full text-violet-200 font-medium text-xs sm:text-sm backdrop-blur-sm"
                     whileHover={{ 
                       scale: 1.1, 
-                      backgroundColor: "rgba(59, 130, 246, 0.4)",
-                      boxShadow: "0 0 20px rgba(59, 130, 246, 0.3)"
+                      backgroundColor: "rgba(139, 92, 246, 0.4)",
+                      boxShadow: "0 0 20px rgba(139, 92, 246, 0.3)"
                     }}
                     initial={{ opacity: 0, scale: 0, rotate: -180 }}
                     animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -192,12 +192,12 @@ export default function HeroSection() {
                 transition={{ duration: 1, delay: 1.5 }}
               >
                 <motion.a
-                  href="#contact"
-                  className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg font-semibold shadow-lg whitespace-nowrap cursor-pointer text-center backdrop-blur-sm border border-blue-500/20"
+                  href="/contact"
+                  className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-violet-600 to-violet-700 text-white rounded-lg font-semibold shadow-lg whitespace-nowrap cursor-pointer text-center backdrop-blur-sm border border-violet-500/20"
                   whileHover={{ 
                     scale: 1.05, 
-                    boxShadow: "0 20px 25px -5px rgba(59, 130, 246, 0.4)",
-                    background: "linear-gradient(to right, #2563eb, #1d4ed8)"
+                    boxShadow: "0 20px 25px -5px rgba(139, 92, 246, 0.4)",
+                    background: "linear-gradient(to right, #7c3aed, #6d28d9)"
                   }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 300 }}
@@ -207,12 +207,12 @@ export default function HeroSection() {
 
                 <Link href="/cv">
                   <motion.button
-                    className="px-6 sm:px-8 py-3 sm:py-4 border-2 border-blue-400 text-blue-400 rounded-lg font-semibold hover:bg-blue-400 hover:text-slate-900 transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 backdrop-blur-sm"
+                    className="px-6 sm:px-8 py-3 sm:py-4 border-2 border-violet-400 text-violet-400 rounded-lg font-semibold hover:bg-violet-400 hover:text-slate-900 transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 backdrop-blur-sm"
                     whileHover={{ 
                       scale: 1.05,
-                      backgroundColor: "#60a5fa",
+                      backgroundColor: "#a78bfa",
                       color: "#0f172a",
-                      boxShadow: "0 10px 25px -5px rgba(96, 165, 250, 0.3)"
+                      boxShadow: "0 10px 25px -5px rgba(167, 139, 250, 0.3)"
                     }}
                     whileTap={{ scale: 0.95 }}
                     transition={{ type: "spring", stiffness: 300 }}
@@ -255,7 +255,7 @@ export default function HeroSection() {
                 transition={{ duration: 0.4, ease: "easeOut" }}
               >
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-blue-600/40 to-purple-600/40 rounded-full blur-2xl"
+                  className="absolute inset-0 bg-gradient-to-br from-violet-600/40 to-purple-600/40 rounded-full blur-2xl"
                   animate={{
                     scale: [1, 1.1, 1],
                     opacity: [0.3, 0.5, 0.3],
@@ -268,19 +268,19 @@ export default function HeroSection() {
                 />
                 
                 <motion.img
-                  src="/assets/a.jpeg"
+                  src="/assets/b.jpeg"
                   alt="Jean Emeraldo RASOLOFONOIRAN"
-                  className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 object-cover object-center rounded-full shadow-2xl border-4 border-blue-400/30 backdrop-blur-sm"
+                  className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 object-cover object-center rounded-full shadow-2xl border-4 border-violet-400/30 backdrop-blur-sm"
                   whileHover={{
                     scale: 1.05,
                     rotate: 2,
-                    boxShadow: "0 25px 50px -12px rgba(59, 130, 246, 0.5)"
+                    boxShadow: "0 25px 50px -12px rgba(139, 92, 246, 0.5)"
                   }}
                   transition={{ type: "spring", stiffness: 200, damping: 10 }}
                 />
                 
                 <motion.div 
-                  className="absolute -bottom-4 -right-4 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full opacity-60 blur-xl"
+                  className="absolute -bottom-4 -right-4 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-violet-500 to-purple-500 rounded-full opacity-60 blur-xl"
                   animate={{
                     scale: [0.8, 1.2, 0.8],
                     rotate: [0, 180, 360],
@@ -299,7 +299,7 @@ export default function HeroSection() {
 
       {/* Enhanced floating 3D shapes */}
       <motion.div
-        className="absolute top-20 left-4 sm:left-20 w-12 h-12 sm:w-20 sm:h-20 border-2 border-blue-400/30 rounded-lg backdrop-blur-sm"
+        className="absolute top-20 left-4 sm:left-20 w-12 h-12 sm:w-20 sm:h-20 border-2 border-violet-400/30 rounded-lg backdrop-blur-sm"
         animate={{
           rotate: 360,
           x: [0, 50, 0],
@@ -313,7 +313,7 @@ export default function HeroSection() {
       />
 
       <motion.div
-        className="absolute bottom-20 sm:bottom-40 right-4 sm:right-20 w-10 h-10 sm:w-16 sm:h-16 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-full backdrop-blur-sm"
+        className="absolute bottom-20 sm:bottom-40 right-4 sm:right-20 w-10 h-10 sm:w-16 sm:h-16 bg-gradient-to-br from-violet-500/20 to-purple-500/20 rounded-full backdrop-blur-sm"
         animate={{
           scale: [1, 1.3, 1],
           rotate: [0, 180, 360],

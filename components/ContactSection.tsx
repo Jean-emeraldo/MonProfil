@@ -97,7 +97,7 @@ export default function ContactSection() {
       icon: 'ri-map-pin-line',
       title: 'Adresse',
       details: ['Lot 209 IAv IAVOLOHA', 'Madagascar'],
-      color: 'from-blue-500 to-cyan-500'
+      color: 'from-violet-500 to-purple-500'
     },
     {
       icon: 'ri-github-fill',
@@ -105,6 +105,13 @@ export default function ContactSection() {
       details: ['github.com/jean-emeraldo'],
       color: 'from-purple-500 to-pink-500',
       link: 'https://github.com/jean-emeraldo'
+    },
+    {
+      icon: 'ri-linkedin-fill',
+      title: 'LinkedIn',
+      details: ['linkedin.com/in/jean-emeraldo'],
+      color: 'from-violet-500 to-purple-500',
+      link: 'https://www.linkedin.com/in/jean-emeraldo/'
     }
   ];
 
@@ -118,15 +125,15 @@ export default function ContactSection() {
   ];
 
   return (
-    <section id="contact" ref={ref} className="py-16 sm:py-20 lg:py-24 bg-slate-900 relative overflow-hidden">
+    <section id="contact" ref={ref} className="py-16 sm:py-20 lg:py-24 bg-[#100b1b] relative overflow-hidden">
       {/* Enhanced background animations */}
       <motion.div 
         className="absolute inset-0 opacity-10"
         style={{ y }}
       >
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full blur-3xl"></div>
+        <div className="absolute top-20 left-10 w-72 h-72 bg-violet-500 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 right-10 w-80 h-80 bg-purple-500 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-500 rounded-full blur-3xl"></div>
       </motion.div>
 
       {/* Floating particles */}
@@ -136,7 +143,7 @@ export default function ContactSection() {
             key={i}
             className="absolute w-2 h-2 rounded-full"
             style={{
-              background: `linear-gradient(135deg, ${i % 3 === 0 ? '#60a5fa' : i % 3 === 1 ? '#a855f7' : '#06b6d4'}, transparent)`
+              background: `linear-gradient(135deg, ${i % 3 === 0 ? '#a78bfa' : i % 3 === 1 ? '#a855f7' : '#c084fc'}, transparent)`
             }}
             initial={{
               x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
@@ -168,13 +175,13 @@ export default function ContactSection() {
           <motion.h2 
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
             style={{
-              background: "linear-gradient(135deg, #ffffff 0%, #60a5fa 50%, #a855f7 100%)",
+              background: "linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #a855f7 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
             }}
           >
-            Me <span className="text-blue-300">Contacter</span>
+            Me <span className="text-violet-300">Contacter</span>
           </motion.h2>
           <motion.p 
             className="text-lg sm:text-xl lg:text-2xl text-gray-400 max-w-4xl mx-auto leading-relaxed"
@@ -210,10 +217,10 @@ export default function ContactSection() {
                     className="group"
                   >
                     <motion.div 
-                      className="flex items-center text-gray-300 p-4 rounded-xl bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 hover:border-blue-400/50 transition-all duration-300"
+                      className="flex items-center text-gray-300 p-4 rounded-xl bg-[#1b1430]/50 backdrop-blur-sm border border-violet-900/50 hover:border-violet-400/50 transition-all duration-300"
                       whileHover={{ 
                         scale: 1.02,
-                        boxShadow: "0 10px 25px -5px rgba(59, 130, 246, 0.2)"
+                        boxShadow: "0 10px 25px -5px rgba(139, 92, 246, 0.2)"
                       }}
                     >
                       <motion.div 
@@ -232,16 +239,24 @@ export default function ContactSection() {
                       </motion.div>
                       <div className="flex-1">
                         <p className="font-bold text-white text-lg sm:text-xl mb-1">{info.title}</p>
-                        {info.details.map((detail, idx) => (
-                          <motion.p 
-                            key={idx}
-                            className={`${info.link ? 'text-blue-400 hover:text-blue-300 cursor-pointer' : ''} text-sm sm:text-base`}
-                            whileHover={info.link ? { scale: 1.05 } : {}}
-                            onClick={info.link ? () => window.open(info.link, '_blank') : undefined}
-                          >
-                            {detail}
-                          </motion.p>
-                        ))}
+                        {info.details.map((detail) =>
+                          info.link ? (
+                            <motion.a
+                              key={detail}
+                              href={info.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-sm text-violet-400 transition-colors hover:text-violet-300 sm:text-base"
+                              whileHover={{ scale: 1.02 }}
+                            >
+                              {detail}
+                            </motion.a>
+                          ) : (
+                            <motion.p key={detail} className="text-sm sm:text-base">
+                              {detail}
+                            </motion.p>
+                          )
+                        )}
                       </div>
                     </motion.div>
                   </motion.div>
@@ -251,15 +266,15 @@ export default function ContactSection() {
 
             {/* Enhanced Specializations */}
             <motion.div 
-              className="bg-slate-800/50 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-blue-400/20 relative overflow-hidden"
+              className="bg-[#1b1430]/50 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-violet-400/20 relative overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
               viewport={{ once: true }}
-              whileHover={{ boxShadow: "0 20px 25px -5px rgba(59, 130, 246, 0.3)" }}
+              whileHover={{ boxShadow: "0 20px 25px -5px rgba(139, 92, 246, 0.3)" }}
             >
               <motion.div
-                className="absolute inset-0 bg-gradient-to-br from-blue-600/5 to-purple-600/5"
+                className="absolute inset-0 bg-gradient-to-br from-violet-600/5 to-purple-600/5"
                 animate={{
                   opacity: [0.05, 0.15, 0.05],
                 }}
@@ -283,10 +298,10 @@ export default function ContactSection() {
                   {specializations.map((spec, index) => (
                     <motion.span 
                       key={spec} 
-                      className="px-4 py-2 bg-blue-600/20 text-blue-200 rounded-lg text-sm font-medium border border-blue-400/30 hover:bg-blue-600/30 hover:border-blue-400/50 transition-all duration-300 text-center backdrop-blur-sm"
+                      className="px-4 py-2 bg-violet-600/20 text-violet-200 rounded-lg text-sm font-medium border border-violet-400/30 hover:bg-violet-600/30 hover:border-violet-400/50 transition-all duration-300 text-center backdrop-blur-sm"
                       whileHover={{ 
                         scale: 1.05,
-                        boxShadow: "0 0 15px rgba(59, 130, 246, 0.3)"
+                        boxShadow: "0 0 15px rgba(139, 92, 246, 0.3)"
                       }}
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
@@ -307,10 +322,10 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="bg-slate-800/50 backdrop-blur-xl rounded-2xl p-6 sm:p-8 lg:p-10 border border-slate-700/50 relative overflow-hidden"
+            className="bg-[#1b1430]/50 backdrop-blur-xl rounded-2xl p-6 sm:p-8 lg:p-10 border border-violet-900/50 relative overflow-hidden"
           >
             <motion.div
-              className="absolute inset-0 bg-gradient-to-br from-blue-600/5 to-purple-600/5"
+              className="absolute inset-0 bg-gradient-to-br from-violet-600/5 to-purple-600/5"
               animate={{
                 opacity: [0.05, 0.15, 0.05],
               }}
@@ -338,7 +353,7 @@ export default function ContactSection() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-sm backdrop-blur-sm hover:border-slate-500"
+                      className="w-full px-4 py-3 bg-[#241b3b]/50 border border-violet-800 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300 text-sm backdrop-blur-sm hover:border-slate-500"
                       placeholder="Entrez votre nom complet"
                     />
                   </motion.div>
@@ -357,7 +372,7 @@ export default function ContactSection() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-sm backdrop-blur-sm hover:border-slate-500"
+                      className="w-full px-4 py-3 bg-[#241b3b]/50 border border-violet-800 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300 text-sm backdrop-blur-sm hover:border-slate-500"
                       placeholder="Entrez votre email"
                     />
                   </motion.div>
@@ -377,7 +392,7 @@ export default function ContactSection() {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-sm backdrop-blur-sm hover:border-slate-500"
+                    className="w-full px-4 py-3 bg-[#241b3b]/50 border border-violet-800 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300 text-sm backdrop-blur-sm hover:border-slate-500"
                     placeholder="Entrez le sujet de votre message"
                   />
                 </motion.div>
@@ -397,7 +412,7 @@ export default function ContactSection() {
                     onChange={handleChange}
                     required
                     maxLength={500}
-                    className="w-full px-4 py-3 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 text-sm resize-none backdrop-blur-sm hover:border-slate-500"
+                    className="w-full px-4 py-3 bg-[#241b3b]/50 border border-violet-800 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all duration-300 text-sm resize-none backdrop-blur-sm hover:border-slate-500"
                     placeholder="Décrivez votre projet et vos besoins..."
                   />
                   <div className="text-right text-xs text-gray-400 mt-2">
@@ -446,7 +461,7 @@ export default function ContactSection() {
                         placeholder="Entrez le token de vérification"
                         value={verificationToken}
                         onChange={(e) => setVerificationToken(e.target.value)}
-                        className="flex-1 px-3 py-2 bg-slate-700/50 border border-slate-600 rounded-xl text-white placeholder-gray-400 focus:outline-none"
+                        className="flex-1 px-3 py-2 bg-[#241b3b]/50 border border-violet-800 rounded-xl text-white placeholder-gray-400 focus:outline-none"
                       />
                       <button
                         onClick={() => handleVerify()}
@@ -482,7 +497,7 @@ export default function ContactSection() {
                   disabled={isSubmitting}
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl font-bold text-lg shadow-lg hover:shadow-2xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap backdrop-blur-sm border border-blue-500/20"
+                  className="w-full py-4 bg-gradient-to-r from-violet-600 to-violet-700 text-white rounded-xl font-bold text-lg shadow-lg hover:shadow-2xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap backdrop-blur-sm border border-violet-500/20"
                   transition={{ type: "spring", stiffness: 300 }}
                 >
                   {isSubmitting ? (

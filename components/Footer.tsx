@@ -7,19 +7,19 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { name: 'Accueil', href: '#' },
-    { name: 'Compétences', href: '#skills' },
-    { name: 'Projets', href: '#projects' },
-    { name: 'Contact', href: '#contact' }
+    { name: 'Accueil', href: '/' },
+    { name: 'Compétences', href: '/competences' },
+    { name: 'Projets', href: '/projets' },
+    { name: 'Contact', href: '/contact' }
   ];
 
   const technologies = [
-    { name: 'Flutter', color: 'text-blue-400' },
-    { name: 'React', color: 'text-cyan-400' },
+    { name: 'Flutter', color: 'text-violet-400' },
+    { name: 'React', color: 'text-purple-400' },
     { name: 'Python', color: 'text-yellow-400' },
     { name: '.NET', color: 'text-purple-400' },
     { name: 'Firebase', color: 'text-orange-400' },
-    { name: 'PostgreSQL', color: 'text-blue-300' }
+    { name: 'PostgreSQL', color: 'text-violet-300' }
   ];
 
   const socialLinks = [
@@ -31,9 +31,9 @@ export default function Footer() {
     },
     { 
       icon: 'ri-linkedin-fill', 
-      href: '#', 
+      href: 'https://www.linkedin.com/in/jean-emeraldo/',
       label: 'LinkedIn',
-      color: 'hover:bg-blue-600'
+      color: 'hover:bg-violet-600'
     },
     { 
       icon: 'ri-mail-line', 
@@ -44,10 +44,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-slate-900 border-t border-slate-800 py-12 sm:py-16 relative overflow-hidden">
+    <footer className="bg-[#100b1b] border-t border-violet-950 py-12 sm:py-16 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
+        <div className="absolute top-0 left-0 w-96 h-96 bg-violet-500 rounded-full blur-3xl"></div>
         <div className="absolute bottom-0 right-0 w-80 h-80 bg-purple-500 rounded-full blur-3xl"></div>
       </div>
 
@@ -56,7 +56,7 @@ export default function Footer() {
         {[...Array(8)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-1 h-1 bg-blue-400/20 rounded-full"
+            className="absolute w-1 h-1 bg-violet-400/20 rounded-full"
             initial={{
               x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
               y: Math.random() * 200,
@@ -101,18 +101,18 @@ export default function Footer() {
             <div className="space-y-2">
               <motion.div 
                 className="flex items-center text-gray-400 text-sm"
-                whileHover={{ x: 5, color: "#60a5fa" }}
+                whileHover={{ x: 5, color: "#a78bfa" }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <i className="ri-map-pin-line mr-2 text-blue-400"></i>
+                <i className="ri-map-pin-line mr-2 text-violet-400"></i>
                 Madagascar
               </motion.div>
               <motion.div 
                 className="flex items-center text-gray-400 text-sm"
-                whileHover={{ x: 5, color: "#60a5fa" }}
+                whileHover={{ x: 5, color: "#a78bfa" }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <i className="ri-phone-line mr-2 text-blue-400"></i>
+                <i className="ri-phone-line mr-2 text-violet-400"></i>
                 038 44 538 55
               </motion.div>
             </div>
@@ -128,7 +128,7 @@ export default function Footer() {
           >
             <h4 className="text-white font-bold text-lg sm:text-xl mb-4 sm:mb-6 flex items-center">
               <motion.i 
-                className="ri-navigation-line text-blue-400 mr-2"
+                className="ri-navigation-line text-violet-400 mr-2"
                 animate={{ rotate: [0, 10, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity }}
               />
@@ -145,10 +145,10 @@ export default function Footer() {
                     viewport={{ once: true }}
                     whileHover={{ 
                       x: 8, 
-                      color: "#60a5fa",
+                      color: "#a78bfa",
                       scale: 1.05
                     }}
-                    className="text-gray-400 hover:text-blue-400 transition-all duration-300 cursor-pointer text-sm sm:text-base flex items-center group"
+                    className="text-gray-400 hover:text-violet-400 transition-all duration-300 cursor-pointer text-sm sm:text-base flex items-center group"
                   >
                     <motion.i 
                       className="ri-arrow-right-s-line mr-2 opacity-0 group-hover:opacity-100"
@@ -173,7 +173,7 @@ export default function Footer() {
           >
             <h4 className="text-white font-bold text-lg sm:text-xl mb-4 sm:mb-6 flex items-center">
               <motion.i 
-                className="ri-code-s-slash-line text-blue-400 mr-2"
+                className="ri-code-s-slash-line text-violet-400 mr-2"
                 animate={{ rotate: [0, 360] }}
                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
               />
@@ -183,10 +183,10 @@ export default function Footer() {
               {technologies.map((tech, index) => (
                 <motion.span
                   key={tech.name}
-                  className={`px-3 py-2 bg-slate-800/70 rounded-lg text-sm font-medium text-center border border-slate-700/50 hover:border-blue-400/50 transition-all duration-300 backdrop-blur-sm ${tech.color}`}
+                  className={`px-3 py-2 bg-[#1b1430]/70 rounded-lg text-sm font-medium text-center border border-violet-900/50 hover:border-violet-400/50 transition-all duration-300 backdrop-blur-sm ${tech.color}`}
                   whileHover={{ 
                     scale: 1.05,
-                    boxShadow: "0 0 15px rgba(59, 130, 246, 0.3)",
+                    boxShadow: "0 0 15px rgba(139, 92, 246, 0.3)",
                     y: -2
                   }}
                   initial={{ opacity: 0, y: 20 }}
@@ -207,11 +207,11 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
           viewport={{ once: true }}
-          className="flex flex-col lg:flex-row justify-between items-center pt-8 lg:pt-12 border-t border-slate-800"
+          className="flex flex-col lg:flex-row justify-between items-center pt-8 lg:pt-12 border-t border-violet-950"
         >
           <motion.p 
             className="text-gray-400 text-sm mb-6 lg:mb-0 text-center lg:text-left"
-            whileHover={{ color: "#60a5fa" }}
+            whileHover={{ color: "#a78bfa" }}
           >
             © {currentYear} Jean Emeraldo RASOLOFONIRINA. Tous droits réservés.
           </motion.p>
@@ -235,7 +235,7 @@ export default function Footer() {
                     rotate: 360
                   }}
                   whileTap={{ scale: 0.9 }}
-                  className={`w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-slate-800/70 rounded-xl text-gray-400 hover:text-white transition-all duration-300 cursor-pointer backdrop-blur-sm border border-slate-700/50 hover:border-blue-400/50 ${social.color} shadow-lg hover:shadow-xl`}
+                  className={`w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-[#1b1430]/70 rounded-xl text-gray-400 hover:text-white transition-all duration-300 cursor-pointer backdrop-blur-sm border border-violet-900/50 hover:border-violet-400/50 ${social.color} shadow-lg hover:shadow-xl`}
                   title={social.label}
                 >
                   <i className={`${social.icon} text-lg sm:text-xl`}></i>
@@ -248,11 +248,11 @@ export default function Footer() {
         {/* Scroll to top button */}
         <motion.button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-6 right-6 w-12 h-12 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer z-50 backdrop-blur-sm border border-blue-500/20"
+          className="fixed bottom-6 right-6 w-12 h-12 bg-gradient-to-r from-violet-600 to-violet-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer z-50 backdrop-blur-sm border border-violet-500/20"
           whileHover={{ 
             scale: 1.1, 
             y: -3,
-            boxShadow: "0 20px 25px -5px rgba(59, 130, 246, 0.4)"
+            boxShadow: "0 20px 25px -5px rgba(139, 92, 246, 0.4)"
           }}
           whileTap={{ scale: 0.9 }}
           initial={{ opacity: 0, y: 100 }}

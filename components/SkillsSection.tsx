@@ -9,7 +9,7 @@ const skills = [
     category: "Développement Mobile",
     skills: ["Flutter", "SQLite", "Firebase", "Dart", "Android", "iOS"],
     icon: "ri-smartphone-line",
-    color: "from-blue-500 to-cyan-500"
+    color: "from-violet-500 to-purple-500"
   },
   {
     category: "Frontend Web",
@@ -33,7 +33,7 @@ const skills = [
     category: "Intelligence Artificielle",
     skills: ["Machine Learning", "TensorFlow", "Python AI", "Data Analysis", "Algorithms", "Neural Networks"],
     icon: "ri-robot-line",
-    color: "from-indigo-500 to-purple-500"
+    color: "from-violet-500 to-purple-500"
   },
   {
     category: "Outils & DevOps",
@@ -79,15 +79,15 @@ export default function SkillsSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
 
   return (
-    <section id="skills" ref={ref} className="py-16 sm:py-20 lg:py-24 bg-slate-800 relative overflow-hidden">
+    <section id="skills" ref={ref} className="py-16 sm:py-20 lg:py-24 bg-[#1b1430] relative overflow-hidden">
       {/* Enhanced background animations */}
       <motion.div
         className="absolute inset-0 opacity-10"
         style={{ y }}
       >
-        <div className="absolute top-1/4 left-10 w-72 h-72 bg-blue-500 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/4 left-10 w-72 h-72 bg-violet-500 rounded-full blur-3xl"></div>
         <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-purple-500 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-500 rounded-full blur-3xl"></div>
       </motion.div>
 
       {/* Floating particles */}
@@ -95,7 +95,7 @@ export default function SkillsSection() {
         {[...Array(15)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-2 h-2 bg-blue-400/30 rounded-full"
+            className="absolute w-2 h-2 bg-violet-400/30 rounded-full"
             initial={{
               x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
               y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 1080),
@@ -125,13 +125,13 @@ export default function SkillsSection() {
           <motion.h2 
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6"
             style={{
-              background: "linear-gradient(135deg, #ffffff 0%, #60a5fa 50%, #a855f7 100%)",
+              background: "linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #a855f7 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
             }}
           >
-            Mes <span className="text-blue-300">Compétences</span>
+            Mes <span className="text-violet-300">Compétences</span>
           </motion.h2>
           <motion.p 
             className="text-lg sm:text-xl lg:text-2xl text-gray-400 max-w-4xl mx-auto leading-relaxed"
@@ -174,10 +174,10 @@ export default function SkillsSection() {
               />
               
               <motion.div 
-                className="relative bg-slate-900/80 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-blue-400/20 hover:border-blue-400/40 transition-all duration-300 h-full"
+                className="relative bg-[#100b1b]/80 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-violet-400/20 hover:border-violet-400/40 transition-all duration-300 h-full"
                 whileHover={{
                   y: -5,
-                  boxShadow: "0 25px 50px -12px rgba(59, 130, 246, 0.25)"
+                  boxShadow: "0 25px 50px -12px rgba(139, 92, 246, 0.25)"
                 }}
               >
                 <div className="flex items-center mb-6">
@@ -202,11 +202,11 @@ export default function SkillsSection() {
                   {skillGroup.skills.map((skill, skillIndex) => (
                     <motion.span
                       key={skill}
-                      className="px-3 py-2 bg-blue-600/20 text-blue-200 rounded-lg text-sm font-medium border border-blue-400/30 hover:bg-blue-600/30 hover:border-blue-400/50 transition-all duration-300 cursor-default text-center backdrop-blur-sm"
+                      className="px-3 py-2 bg-violet-600/20 text-violet-200 rounded-lg text-sm font-medium border border-violet-400/30 hover:bg-violet-600/30 hover:border-violet-400/50 transition-all duration-300 cursor-default text-center backdrop-blur-sm"
                       whileHover={{ 
                         scale: 1.05,
-                        backgroundColor: "rgba(59, 130, 246, 0.4)",
-                        boxShadow: "0 0 15px rgba(59, 130, 246, 0.3)"
+                        backgroundColor: "rgba(139, 92, 246, 0.4)",
+                        boxShadow: "0 0 15px rgba(139, 92, 246, 0.3)"
                       }}
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
@@ -235,16 +235,16 @@ export default function SkillsSection() {
           className="mt-16 sm:mt-20 text-center"
         >
           <motion.div 
-            className="bg-slate-900/80 backdrop-blur-xl p-8 sm:p-10 rounded-2xl border border-blue-400/20 max-w-3xl mx-auto relative overflow-hidden"
+            className="bg-[#100b1b]/80 backdrop-blur-xl p-8 sm:p-10 rounded-2xl border border-violet-400/20 max-w-3xl mx-auto relative overflow-hidden"
             whileHover={{
               scale: 1.02,
-              boxShadow: "0 25px 50px -12px rgba(59, 130, 246, 0.3)"
+              boxShadow: "0 25px 50px -12px rgba(139, 92, 246, 0.3)"
             }}
             transition={{ type: "spring", stiffness: 200 }}
           >
             {/* Background gradient animation */}
             <motion.div
-              className="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-purple-600/10 rounded-2xl"
+              className="absolute inset-0 bg-gradient-to-br from-violet-600/10 to-purple-600/10 rounded-2xl"
               animate={{
                 opacity: [0.1, 0.3, 0.1],
               }}
@@ -258,7 +258,7 @@ export default function SkillsSection() {
             <div className="relative z-10">
               <div className="flex items-center justify-center mb-6">
                 <motion.i 
-                  className="ri-github-fill text-4xl sm:text-5xl text-blue-400 mr-4"
+                  className="ri-github-fill text-4xl sm:text-5xl text-violet-400 mr-4"
                   animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 />
@@ -271,10 +271,10 @@ export default function SkillsSection() {
                 href="https://github.com/jean-emeraldo"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-blue-800 transition-all duration-300 cursor-pointer whitespace-nowrap shadow-lg"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-violet-600 to-violet-700 text-white rounded-xl font-semibold hover:from-violet-700 hover:to-violet-800 transition-all duration-300 cursor-pointer whitespace-nowrap shadow-lg"
                 whileHover={{ 
                   scale: 1.05,
-                  boxShadow: "0 20px 25px -5px rgba(59, 130, 246, 0.4)"
+                  boxShadow: "0 20px 25px -5px rgba(139, 92, 246, 0.4)"
                 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 300 }}

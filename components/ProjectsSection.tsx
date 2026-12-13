@@ -3,42 +3,7 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useState, useRef } from 'react';
-
-const projects = [
-  {
-    id: 1,
-    title: 'Application Médicale - MediCare',
-    description: 'Application web complète pour faciliter la gestion des patients et des dossiers médicaux dans un cadre professionnel (hôpitaux, cabinets médicaux). Solution robuste avec interface utilisateur intuitive et sécurité renforcée.',
-    technologies: ['ASP.NET MVC', 'C#', 'Entity Framework', 'SQL Server', 'Razor', 'HTML5'],
-    icon: 'ri-hospital-line',
-    category: 'Backend',
-    status: 'Terminé',
-    github: 'https://github.com/Jean-emeraldo/ApplicationM-dicale.git',
-    gradient: 'from-blue-500 to-cyan-500'
-  },
-  {
-    id: 2,
-    title: 'Application de Déclaration de Naissance',
-    description: 'Solution complète pour permettre la déclaration des naissances, même dans des zones sans connexion internet, avec synchronisation automatique des données. Application mobile Flutter avec back-office React performant.',
-    technologies: ['Flutter', 'React.js', 'Express.js', 'Firebase', 'SQLite', 'Dart'],
-    icon: 'ri-baby-line',
-    category: 'Full Stack',
-    status: 'Terminé',
-    github: 'https://github.com/Jean-emeraldo/declaration_naissance.git',
-    gradient: 'from-green-500 to-emerald-500'
-  },
-  {
-    id: 3,
-    title: 'ChatBotIA - Intelligence Artificielle',
-    description: 'Application mobile Flutter et web Django développée lors du hackathon DATA DAY organisé par l\'université INSI du 11 au 12 juillet 2025. Système d\'IA avancé avec apprentissage automatique pour l\'analyse prédictive et l\'automatisation.',
-    technologies: ['Flutter', 'Django', 'Python', 'Machine Learning', 'TensorFlow', 'API REST'],
-    icon: 'ri-robot-line',
-    category: 'Full Stack',
-    status: 'Terminé',
-    github: 'https://github.com/Jean-emeraldo/ChatBotIA.git',
-    gradient: 'from-purple-500 to-pink-500'
-  }
-];
+import { projects } from '@/lib/projects';
 
 const categories = ['Tous', 'Mobile', 'Frontend', 'Backend', 'Full Stack', 'IA'];
 
@@ -61,23 +26,23 @@ export default function ProjectsSection() {
       );
 
   return (
-    <section id="projects" ref={ref} className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-slate-900 to-slate-800 relative overflow-hidden">
+    <section id="projects" ref={ref} className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#100b1b] to-[#1b1430] relative overflow-hidden">
       {/* Enhanced background animations */}
       <motion.div 
         className="absolute inset-0 opacity-5"
         style={{ y }}
       >
-        <div className="absolute top-20 left-10 w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
+        <div className="absolute top-20 left-10 w-96 h-96 bg-violet-500 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 right-10 w-80 h-80 bg-purple-500 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/3 w-72 h-72 bg-cyan-500 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/2 left-1/3 w-72 h-72 bg-purple-500 rounded-full blur-3xl"></div>
       </motion.div>
 
       {/* Animated grid pattern */}
       <div className="absolute inset-0 opacity-[0.02]">
         <div className="absolute inset-0" style={{
           backgroundImage: `
-            linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px)
+            linear-gradient(rgba(139, 92, 246, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(139, 92, 246, 0.1) 1px, transparent 1px)
           `,
           backgroundSize: '50px 50px'
         }} />
@@ -94,7 +59,7 @@ export default function ProjectsSection() {
           <motion.h2 
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6"
             style={{
-              background: "linear-gradient(135deg, #ffffff 0%, #60a5fa 50%, #a855f7 100%)",
+              background: "linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #a855f7 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
@@ -127,8 +92,8 @@ export default function ProjectsSection() {
               onClick={() => setSelectedCategory(category)}
               className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full font-medium transition-all duration-300 cursor-pointer whitespace-nowrap text-sm sm:text-base backdrop-blur-sm ${
                 selectedCategory === category
-                  ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg shadow-blue-500/25 border border-blue-400/50'
-                  : 'bg-slate-700/50 text-gray-300 hover:bg-slate-600/50 hover:text-white border border-slate-600/50 hover:border-slate-500/50'
+                  ? 'bg-gradient-to-r from-violet-600 to-violet-700 text-white shadow-lg shadow-violet-500/25 border border-violet-400/50'
+                  : 'bg-[#241b3b]/50 text-gray-300 hover:bg-[#34254f]/50 hover:text-white border border-violet-800/50 hover:border-slate-500/50'
               }`}
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
@@ -164,7 +129,7 @@ export default function ProjectsSection() {
                 stiffness: 100
               }}
               whileHover={{ y: -10, scale: 1.02 }}
-              className="bg-slate-800/50 backdrop-blur-xl rounded-2xl overflow-hidden border border-slate-700/50 shadow-xl hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 cursor-pointer group"
+              className="bg-[#1b1430]/50 backdrop-blur-xl rounded-2xl overflow-hidden border border-violet-900/50 shadow-xl hover:shadow-2xl hover:shadow-violet-500/10 transition-all duration-500 cursor-pointer group"
             >
               {/* Project Header with Enhanced Animation */}
               <div className={`relative h-48 sm:h-52 bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden`}>
@@ -243,7 +208,7 @@ export default function ProjectsSection() {
               <div className="p-6 sm:p-8">
                 <div className="mb-3">
                   <motion.span 
-                    className="text-xs font-bold text-blue-400 uppercase tracking-wider px-2 py-1 bg-blue-400/10 rounded-full border border-blue-400/20"
+                    className="text-xs font-bold text-violet-400 uppercase tracking-wider px-2 py-1 bg-violet-400/10 rounded-full border border-violet-400/20"
                     whileHover={{ scale: 1.05 }}
                   >
                     {project.category}
@@ -252,7 +217,7 @@ export default function ProjectsSection() {
                 
                 <motion.h3 
                   className="text-xl sm:text-2xl font-bold text-white mb-4 leading-tight"
-                  whileHover={{ color: "#60a5fa" }}
+                  whileHover={{ color: "#a78bfa" }}
                   transition={{ duration: 0.3 }}
                 >
                   {project.title}
@@ -267,10 +232,10 @@ export default function ProjectsSection() {
                   {project.technologies.slice(0, 6).map((tech, techIndex) => (
                     <motion.span
                       key={tech}
-                      className="px-3 py-2 bg-blue-500/20 text-blue-300 rounded-lg text-xs font-medium text-center border border-blue-400/30 hover:bg-blue-500/30 hover:border-blue-400/50 transition-all duration-300 backdrop-blur-sm"
+                      className="px-3 py-2 bg-violet-500/20 text-violet-300 rounded-lg text-xs font-medium text-center border border-violet-400/30 hover:bg-violet-500/30 hover:border-violet-400/50 transition-all duration-300 backdrop-blur-sm"
                       whileHover={{ 
                         scale: 1.05,
-                        boxShadow: "0 0 15px rgba(59, 130, 246, 0.3)"
+                        boxShadow: "0 0 15px rgba(139, 92, 246, 0.3)"
                       }}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -283,18 +248,21 @@ export default function ProjectsSection() {
 
                 {/* Enhanced Action Buttons */}
                 <div className="flex justify-between items-center">
-                  <motion.button
-                    whileHover={{ scale: 1.05, color: "#60a5fa" }}
+                  <motion.a
+                    href={project.website ?? project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.05, color: "#a78bfa" }}
                     whileTap={{ scale: 0.95 }}
-                    className="text-blue-400 font-semibold hover:text-blue-300 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2"
+                    className="text-violet-400 font-semibold hover:text-violet-300 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2"
                   >
-                    <span>Voir détails</span>
+                    <span>{project.website ? 'Voir le site' : 'Voir le projet'}</span>
                     <motion.i 
                       className="ri-arrow-right-line"
                       whileHover={{ x: 5 }}
                       transition={{ type: "spring", stiffness: 300 }}
                     />
-                  </motion.button>
+                  </motion.a>
                   
                   <motion.a
                     href={project.github}
@@ -303,10 +271,10 @@ export default function ProjectsSection() {
                     whileHover={{ 
                       scale: 1.2, 
                       rotate: 360,
-                      backgroundColor: "rgba(59, 130, 246, 0.2)"
+                      backgroundColor: "rgba(139, 92, 246, 0.2)"
                     }}
                     whileTap={{ scale: 0.9 }}
-                    className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-white transition-colors cursor-pointer rounded-lg border border-gray-600/30 hover:border-blue-400/50 backdrop-blur-sm"
+                    className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-white transition-colors cursor-pointer rounded-lg border border-gray-600/30 hover:border-violet-400/50 backdrop-blur-sm"
                     transition={{ type: "spring", stiffness: 300 }}
                   >
                     <i className="ri-github-fill text-lg"></i>
@@ -330,7 +298,7 @@ export default function ProjectsSection() {
             whileHover={{ scale: 1.02 }}
           >
             <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-2xl blur-xl"
+              className="absolute inset-0 bg-gradient-to-r from-violet-600/20 to-purple-600/20 rounded-2xl blur-xl"
               animate={{
                 scale: [1, 1.1, 1],
                 opacity: [0.3, 0.6, 0.3],
@@ -350,7 +318,7 @@ export default function ProjectsSection() {
               whileHover={{ 
                 scale: 1.05, 
                 y: -3,
-                boxShadow: "0 25px 50px -12px rgba(59, 130, 246, 0.4)"
+                boxShadow: "0 25px 50px -12px rgba(139, 92, 246, 0.4)"
               }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 300 }}
