@@ -83,7 +83,7 @@ export default function SkillsSection() {
       {/* Enhanced background animations */}
       <motion.div
         className="absolute inset-0 opacity-10"
-        style={{ y }}
+        style={{ y, opacity }}
       >
         <div className="absolute top-1/4 left-10 w-72 h-72 bg-violet-500 rounded-full blur-3xl"></div>
         <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-purple-500 rounded-full blur-3xl"></div>
@@ -141,7 +141,7 @@ export default function SkillsSection() {
             viewport={{ once: true }}
           >
             Une expertise complète en développement mobile et web, avec une maîtrise des technologies modernes, 
-            des bases de données avancées et de l'intelligence artificielle.
+            des bases de données avancées et de l&apos;intelligence artificielle.
           </motion.p>
         </motion.div>
 

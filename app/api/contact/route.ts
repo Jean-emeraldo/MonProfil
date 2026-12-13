@@ -1,12 +1,7 @@
 import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
-
-// Simple in-memory store for pending messages (token -> { data, expires })
-const pending = new Map();
-
-// expose to global so confirm route can access the same map in this dev/demo setup
-(globalThis as any).__CONTACT_PENDING_INTERNAL__ = pending;
+import { pendingContactStore } from '@/lib/contact-store';
 
 function createTransporter() {
   return nodemailer.createTransport({
@@ -32,7 +27,7 @@ export async function POST(request: Request) {
     const token = crypto.randomBytes(20).toString('hex');
     const expires = Date.now() + 15 * 60 * 1000; // 15 minutes
 
-    pending.set(token, { name, email, subject, message, expires });
+    pendingContactStore.set(token, { name, email, subject, message, expires });
 
     // send verification email to the form sender
     const transporter = createTransporter();

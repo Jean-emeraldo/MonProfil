@@ -84,13 +84,13 @@ export default function CVPage() {
                 </h2>
                 <p className="text-gray-300 leading-relaxed">
                   Développeur passionné avec une expertise complète en développement mobile Flutter, 
-                  web full-stack, et intelligence artificielle. Spécialisé dans la création d'applications 
+                  web full-stack, et intelligence artificielle. Spécialisé dans la création d&apos;applications
                   innovantes et performantes avec les technologies modernes.
                 </p>
               </div>
               <div className="flex justify-center">
                 <img
-                  src="/assets/a.jpeg"
+                  src="/assets/b.jpeg"
                   alt="Jean Emeraldo"
                   className="w-32 h-32 rounded-full object-cover border-4 border-violet-400/30"
                 />
@@ -141,8 +141,8 @@ export default function CVPage() {
               <p className="text-gray-300 leading-relaxed text-lg">
                 Passionné par les technologies innovantes, je souhaite mettre à profit mes compétences 
                 en développement mobile Flutter, ASP.NET MVC et intelligence artificielle pour concevoir 
-                des solutions numériques robustes et user-friendly. Mon objectif est d'intégrer une équipe 
-                dynamique où je pourrai contribuer au développement d'applications performantes tout en 
+                des solutions numériques robustes et user-friendly. Mon objectif est d&apos;intégrer une équipe
+                dynamique où je pourrai contribuer au développement d&apos;applications performantes tout en
                 continuant à approfondir mon expertise dans les domaines émergents du développement logiciel.
               </p>
             </div>
@@ -232,7 +232,7 @@ export default function CVPage() {
                     Licence 3 - Génie Logiciel
                   </h4>
                   <p className="text-violet-300 font-medium mb-2">
-                    INSI - Institut National Supérieur d'Informatique
+                    INSI - Institut National Supérieur d&apos;Informatique
                   </p>
                   <p className="text-gray-400 text-sm">
                     Madagascar

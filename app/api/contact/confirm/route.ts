@@ -1,10 +1,6 @@
 import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
-
-// Access the same in-memory pending store from the contact route.
-// For simplicity in this demo we recreate a minimal compatible store access.
-// NOTE: In production use a shared DB or cache instead.
-const pending = globalThis.__CONTACT_PENDING__ as Map<string, any> | undefined;
+import { pendingContactStore, type PendingContactMessage } from '@/lib/contact-store';
 
 function createTransporter() {
   return nodemailer.createTransport({
@@ -18,7 +14,7 @@ function createTransporter() {
   });
 }
 
-async function sendToOwner(entry: any) {
+async function sendToOwner(entry: PendingContactMessage) {
   const transporter = createTransporter();
   const toAddress = process.env.CONTACT_TO || 'jeanemeraldo@gmail.com';
 
@@ -39,21 +35,15 @@ export async function GET(request: Request) {
     const token = url.searchParams.get('token');
     if (!token) return NextResponse.json({ error: 'Missing token' }, { status: 400 });
 
-    // retrieve pending map from global (set by contact route)
-    const store = (globalThis as any).__CONTACT_PENDING_INTERNAL__;
-    if (!store) {
-      return NextResponse.json({ error: 'No pending store available' }, { status: 500 });
-    }
-
-    const entry = store.get(token);
+    const entry = pendingContactStore.get(token);
     if (!entry) return NextResponse.json({ error: 'Invalid or expired token' }, { status: 404 });
     if (entry.expires < Date.now()) {
-      store.delete(token);
+      pendingContactStore.delete(token);
       return NextResponse.json({ error: 'Token expired' }, { status: 410 });
     }
 
     await sendToOwner(entry);
-    store.delete(token);
+    pendingContactStore.delete(token);
 
     // redirect to a confirmation page or return a simple success JSON
     const successUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
@@ -69,20 +59,15 @@ export async function POST(request: Request) {
     const { token } = await request.json();
     if (!token) return NextResponse.json({ error: 'Missing token' }, { status: 400 });
 
-    const store = (globalThis as any).__CONTACT_PENDING_INTERNAL__;
-    if (!store) {
-      return NextResponse.json({ error: 'No pending store available' }, { status: 500 });
-    }
-
-    const entry = store.get(token);
+    const entry = pendingContactStore.get(token);
     if (!entry) return NextResponse.json({ error: 'Invalid or expired token' }, { status: 404 });
     if (entry.expires < Date.now()) {
-      store.delete(token);
+      pendingContactStore.delete(token);
       return NextResponse.json({ error: 'Token expired' }, { status: 410 });
     }
 
     await sendToOwner(entry);
-    store.delete(token);
+    pendingContactStore.delete(token);
 
     return NextResponse.json({ ok: true });
   } catch (err) {

@@ -454,7 +454,7 @@ export default function ContactSection() {
                     className="p-4 bg-yellow-500/10 border border-yellow-400/20 rounded-xl backdrop-blur-sm"
                   >
                     <div className="mb-3 text-yellow-300 font-semibold">Vérification requise</div>
-                    <div className="text-gray-300 mb-3">Un email de vérification a été envoyé à votre adresse. Cliquez sur le lien dans cet email pour confirmer l'envoi. Si vous préférez, vous pouvez coller ici le token reçu et valider manuellement.</div>
+                    <div className="text-gray-300 mb-3">Un email de vérification a été envoyé à votre adresse. Cliquez sur le lien dans cet email pour confirmer l&apos;envoi. Si vous préférez, vous pouvez coller ici le token reçu et valider manuellement.</div>
                     <div className="flex gap-2">
                       <input
                         type="text"

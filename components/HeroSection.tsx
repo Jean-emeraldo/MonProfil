@@ -153,7 +153,7 @@ export default function HeroSection() {
               >
                 Spécialisé en développement mobile  et web full-stack. Expert en bases de données  
                 et technologies modernes .
-                Passionné par la création d'applications innovantes et performantes.
+                Passionné par la création d&apos;applications innovantes et performantes.
               </motion.p>
 
               <motion.div

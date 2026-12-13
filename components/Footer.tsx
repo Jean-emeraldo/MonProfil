@@ -94,7 +94,7 @@ export default function Footer() {
             </motion.h3>
             <p className="text-gray-400 leading-relaxed text-sm sm:text-base mb-6">
               Développeur passionné spécialisé dans la création de solutions innovantes 
-              et performantes pour le web, mobile et l'intelligence artificielle.
+              et performantes pour le web, mobile et l&apos;intelligence artificielle.
             </p>
             
             {/* Enhanced contact info */}

@@ -74,7 +74,7 @@ export default function ProjectsSection() {
             transition={{ delay: 0.3, duration: 0.8 }}
             viewport={{ once: true }}
           >
-            Découvrez mes réalisations concrètes, des applications médicales aux systèmes d'intelligence artificielle
+            Découvrez mes réalisations concrètes, des applications médicales aux systèmes d&apos;intelligence artificielle
           </motion.p>
         </motion.div>
 
