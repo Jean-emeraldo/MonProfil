@@ -2,6 +2,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { getSeededFraction } from '@/lib/seeded-fraction';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -58,15 +59,15 @@ export default function Footer() {
             key={i}
             className="absolute w-1 h-1 bg-violet-400/20 rounded-full"
             initial={{
-              x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
-              y: Math.random() * 200,
+              x: `${getSeededFraction(i, 1) * 100}vw`,
+              y: getSeededFraction(i, 2) * 200,
             }}
             animate={{
               y: [0, -30, 0],
               opacity: [0.2, 0.8, 0.2],
             }}
             transition={{
-              duration: Math.random() * 6 + 6,
+              duration: getSeededFraction(i, 3) * 6 + 6,
               repeat: Infinity,
               ease: "easeInOut"
             }}

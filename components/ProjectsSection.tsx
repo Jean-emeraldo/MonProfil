@@ -4,6 +4,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useState, useRef } from 'react';
 import { projects } from '@/lib/projects';
+import { getSeededFraction } from '@/lib/seeded-fraction';
 
 const categories = ['Tous', 'Mobile', 'Frontend', 'Backend', 'Full Stack', 'IA'];
 
@@ -186,16 +187,22 @@ export default function ProjectsSection() {
                       key={i}
                       className="absolute w-1 h-1 bg-white/30 rounded-full"
                       initial={{
-                        x: Math.random() * 300,
-                        y: Math.random() * 200,
+                        x: getSeededFraction(index * 8 + i, 1) * 300,
+                        y: getSeededFraction(index * 8 + i, 2) * 200,
                       }}
                       animate={{
-                        y: [Math.random() * 200, Math.random() * 200],
-                        x: [Math.random() * 300, Math.random() * 300],
+                        y: [
+                          getSeededFraction(index * 8 + i, 3) * 200,
+                          getSeededFraction(index * 8 + i, 4) * 200,
+                        ],
+                        x: [
+                          getSeededFraction(index * 8 + i, 5) * 300,
+                          getSeededFraction(index * 8 + i, 6) * 300,
+                        ],
                         opacity: [0.3, 0.8, 0.3],
                       }}
                       transition={{
-                        duration: Math.random() * 4 + 4,
+                        duration: getSeededFraction(index * 8 + i, 7) * 4 + 4,
                         repeat: Infinity,
                         ease: "easeInOut"
                       }}

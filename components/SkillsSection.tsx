@@ -3,6 +3,7 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
+import { getSeededFraction } from '@/lib/seeded-fraction';
 
 const skills = [
   {
@@ -97,16 +98,16 @@ export default function SkillsSection() {
             key={i}
             className="absolute w-2 h-2 bg-violet-400/30 rounded-full"
             initial={{
-              x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
-              y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 1080),
+              x: `${getSeededFraction(i, 1) * 100}vw`,
+              y: `${getSeededFraction(i, 2) * 100}vh`,
             }}
             animate={{
               y: [0, -30, 0],
-              x: [0, Math.random() * 100 - 50, 0],
+              x: [0, getSeededFraction(i, 3) * 100 - 50, 0],
               opacity: [0.3, 0.8, 0.3],
             }}
             transition={{
-              duration: Math.random() * 8 + 8,
+              duration: getSeededFraction(i, 4) * 8 + 8,
               repeat: Infinity,
               ease: "easeInOut"
             }}

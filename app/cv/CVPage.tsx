@@ -4,6 +4,7 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { projects as portfolioProjects } from '@/lib/projects';
 
 export default function CVPage() {
@@ -89,9 +90,11 @@ export default function CVPage() {
                 </p>
               </div>
               <div className="flex justify-center">
-                <img
+                <Image
                   src="/assets/b.jpeg"
                   alt="Jean Emeraldo"
+                  width={128}
+                  height={128}
                   className="w-32 h-32 rounded-full object-cover border-4 border-violet-400/30"
                 />
               </div>

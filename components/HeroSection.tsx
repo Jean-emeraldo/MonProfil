@@ -3,7 +3,9 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import { getSeededFraction } from '@/lib/seeded-fraction';
 
 export default function HeroSection() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -31,20 +33,20 @@ export default function HeroSection() {
             key={i}
             className="absolute rounded-full opacity-20"
             style={{
-              width: Math.random() * 4 + 1 + 'px',
-              height: Math.random() * 4 + 1 + 'px',
+              width: `${getSeededFraction(i, 1) * 4 + 1}px`,
+              height: `${getSeededFraction(i, 2) * 4 + 1}px`,
               backgroundColor: i % 3 === 0 ? '#a78bfa' : i % 3 === 1 ? '#a855f7' : '#c084fc',
             }}
             initial={{
-              x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
-              y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 1080),
+              x: `${getSeededFraction(i, 3) * 100}vw`,
+              y: `${getSeededFraction(i, 4) * 100}vh`,
             }}
             animate={{
-              x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
-              y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 1080),
+              x: `${getSeededFraction(i, 5) * 100}vw`,
+              y: `${getSeededFraction(i, 6) * 100}vh`,
             }}
             transition={{
-              duration: Math.random() * 20 + 15,
+              duration: getSeededFraction(i, 7) * 20 + 15,
               repeat: Infinity,
               repeatType: "reverse",
               ease: "linear"
@@ -77,9 +79,11 @@ export default function HeroSection() {
         }}
         whileHover={{ scale: 1.05, opacity: 0.6 }}
       >
-        <img
+        <Image
           src="https://readdy.ai/api/search-image?query=3D%20gentleman%20businessman%20professional%20suit%20elegant%20man%20standing%20pose%20confident%20business%20formal%20attire%20modern%20stylish%20professional%20portrait%20realistic%20rendering%20clean%20background%20sophisticated%20mature&width=300&height=380&seq=gentleman3d002&orientation=portrait"
           alt="Gentleman 3D"
+          width={300}
+          height={380}
           className="w-60 h-76 object-contain filter drop-shadow-2xl"
         />
       </motion.div>
@@ -99,9 +103,11 @@ export default function HeroSection() {
           ease: "easeInOut"
         }}
       >
-        <img
+        <Image
           src="https://readdy.ai/api/search-image?query=3D%20robot%20futuristic%20violet%20metallic%20android%20artificial%20intelligence%20cyberpunk%20style%20floating%20in%20space%20with%20glowing%20violet%20circuits%20and%20mechanical%20details%20modern%20technological%20design%20sci-fi%20atmosphere%20dark%20violet%20background&width=220&height=300&seq=robot3d002&orientation=portrait"
           alt="Robot 3D"
+          width={220}
+          height={300}
           className="w-44 h-60 object-contain filter blur-sm"
         />
       </motion.div>

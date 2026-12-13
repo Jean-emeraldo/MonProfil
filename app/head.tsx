@@ -16,8 +16,6 @@ export default function Head() {
       {/* Favicon */}
       <link rel="icon" href="/favicon.ico" />
       
-      {/* Fonts préchargées */}
-      <link rel="preload" href="https://fonts.googleapis.com/css2?family=Pacifico:wght@400&display=swap" as="style" />
       <link rel="preload" href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" as="style" />
       
       {/* Styles critiques */}
